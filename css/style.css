@@ -36,6 +36,7 @@
 :root {
 	--accent: #a667e4;
 	--alert: #ff4d4d;
+	--warning: #f59e0b;
 	--text-muted: #808080;
 }
 
@@ -1078,6 +1079,10 @@ input[list]::-webkit-calendar-picker-indicator {
 	margin-top: 0.5rem;
 }
 
+.push-btn {
+	margin-top: 0.8rem;
+}
+
 #toast-container {
 	position: fixed;
 	top: 80px;
@@ -1119,6 +1124,10 @@ input[list]::-webkit-calendar-picker-indicator {
 
 .toast.toast-error {
 	border-color: var(--alert);
+}
+
+.toast.toast-warning {
+	border-color: var(--warning);
 }
 
 .modal-ui {

@@ -1,10 +1,11 @@
-const CACHE_NAME = "sely-v4.3.2";
+const CACHE_NAME = "sely-v4.5.0";
 const STATIC_ASSETS = [
   // Page
   "./",
   "./index.html",
   "./css/style.css",
   "./js/main.js",
+  "./js/push.js",
   "./manifest.json",
   "./assets/opengraph/icon-192.png",
   "./assets/opengraph/icon-512.png",
@@ -80,5 +81,40 @@ self.addEventListener("fetch", (event) => {
     caches.match(event.request).then((response) => {
       return response || fetch(event.request);
     }),
+  );
+});
+
+// Push (the server sends the premium ending notice)
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data?.json() ?? {};
+  } catch {
+    data = {};
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(data.title || "SELY", {
+      body: data.body,
+      tag: data.tag,
+      renotify: Boolean(data.tag),
+      icon: "./assets/opengraph/icon-192.png",
+      badge: "./assets/opengraph/icon-192.png",
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+
+  event.waitUntil(
+    (async () => {
+      const windows = await clients.matchAll({
+        type: "window",
+        includeUncontrolled: true,
+      });
+      if (windows.length > 0) await windows[0].focus();
+      else await clients.openWindow(self.registration.scope);
+    })(),
   );
 });
