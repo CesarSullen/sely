@@ -1,4 +1,4 @@
-const CACHE_NAME = "sely-v4.7.0";
+const CACHE_NAME = "sely-v4.8.0";
 const STATIC_ASSETS = [
   // Page
   "./",
